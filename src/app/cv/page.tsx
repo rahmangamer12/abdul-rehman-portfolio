@@ -83,7 +83,7 @@ export default function CvPage() {
 
         {/* Contact strip */}
         <div className="flex flex-wrap gap-x-5 gap-y-1 border-b border-cv-rule bg-cv-strip px-7 py-2.5 text-[11.5px] sm:px-[12mm]">
-          <a href={`mailto:${profile.email}`}><b className="font-semibold">Email</b> {profile.email}</a>
+          <a href={`https://wa.me/${profile.whatsapp}`}><b className="font-semibold">WhatsApp</b> {profile.whatsappLabel}</a>
           <a href={profile.linkedin}><b className="font-semibold">LinkedIn</b> linkedin.com/in/abdulrehman-undercraft</a>
           <a href={profile.github}><b className="font-semibold">GitHub</b> github.com/rahmangamer12</a>
           <a href={SITE_URL}><b className="font-semibold">Web</b> {host(SITE_URL)}</a>

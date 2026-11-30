@@ -122,9 +122,8 @@ export function Hero({ liveCount }: { liveCount: number }) {
               <span className="text-[13px] text-muted">Available for new projects · {profile.location}</span>
             </motion.div>
 
-            <h1 id="hero-title" className="text-[clamp(3.6rem,11.5vw,8.6rem)] leading-[0.86] font-semibold tracking-[-0.05em]">
-              <span className="sr-only">Abdul Rehman</span>
-              <span aria-hidden className="block">
+            <h1 id="hero-title" aria-label="Abdul Rehman" className="text-[clamp(3.6rem,11.5vw,8.6rem)] leading-[0.86] font-semibold tracking-[-0.05em]">
+              <span className="block">
                 {"Abdul".split("").map((c, i) => (
                   <motion.span
                     key={i}
@@ -136,8 +135,8 @@ export function Hero({ liveCount }: { liveCount: number }) {
                     {c}
                   </motion.span>
                 ))}
-              </span>
-              <span aria-hidden className="block">
+              </span>{" "}
+              <span className="block">
                 {"Rehman".split("").map((c, i) => (
                   <motion.span
                     key={i}
@@ -226,7 +225,7 @@ export function Hero({ liveCount }: { liveCount: number }) {
               <p className="text-2xl leading-none font-semibold tracking-tight">{liveCount}</p>
             </div>
             <div className="float-a absolute -right-2 -bottom-5 flex items-center gap-2 sm:-right-6 rounded-full border border-line bg-card py-2 pr-4 pl-2 shadow-[var(--shadow)]">
-              <span className="grid h-7 w-7 place-items-center rounded-full bg-accent text-[11px] font-bold text-accent-ink">V</span>
+              <span aria-hidden className="grid h-7 w-7 place-items-center rounded-full bg-accent text-[11px] font-bold text-accent-ink before:content-['V']" />
               <span className="text-sm font-medium">Founder, Velcarro</span>
             </div>
           </motion.div>

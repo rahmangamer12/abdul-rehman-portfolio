@@ -6,7 +6,7 @@ import { Arrow, Reveal, SpotlightCard } from "./ui";
 import { Logo, brandColor } from "./Logo";
 import { ProcessTimeline, ProjectGrid } from "./interactive";
 import { TiltPhoto } from "./Hero";
-import { AiBadge } from "./ai";
+import { AiBadge, OwnerTag } from "./ai";
 
 function hostOf(url: string) {
   return new URL(url).hostname.replace(/^www\./, "");
@@ -155,6 +155,7 @@ export function Work() {
                     <div className="flex flex-col p-6 sm:p-8">
                       <h3 className="text-3xl font-semibold tracking-tight sm:text-4xl">{c.name}</h3>
                       <p className="mt-2 text-[15px] font-medium text-accent">{c.kicker}</p>
+                      <OwnerTag owner={c.owner} className="mt-3 self-start" />
                       {c.ai && (
                         <p className="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
                           <AiBadge ai={c.ai} /> {c.ai.job}
@@ -465,7 +466,7 @@ export function FeaturedWork() {
           <SectionHead id="featured-title" title="Real products," accent="live on the web." />
           <Reveal className="mb-12 sm:mb-16">
             <Link href="/work" className="btn btn-ghost">
-              All projects
+              See all {caseStudies.length + moreProjects.length} projects
             </Link>
           </Reveal>
         </div>
@@ -491,6 +492,7 @@ export function FeaturedWork() {
                     <div>
                       <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">{c.name}</h3>
                       <p className="mt-2 text-[15px] font-medium text-accent">{c.kicker}</p>
+                      <OwnerTag owner={c.owner} className="mt-3 self-start" />
                       {c.ai && <AiBadge ai={c.ai} className="mt-3" />}
                       <p className="mt-3 leading-relaxed text-muted">{c.summary}</p>
                     </div>

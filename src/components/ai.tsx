@@ -1,4 +1,4 @@
-import type { AiRole } from "@/lib/data";
+import type { AiRole, Owner } from "@/lib/data";
 import { Reveal } from "./ui";
 
 export function AiBadge({ ai, className = "" }: { ai: AiRole; className?: string }) {
@@ -11,6 +11,16 @@ export function AiBadge({ ai, className = "" }: { ai: AiRole; className?: string
       } ${className}`}
     >
       {worker ? "AI worker" : "AI agent"}
+    </span>
+  );
+}
+
+const ownerText: Record<Owner, string> = { own: "My own product", client: "Client project", demo: "Client demo" };
+
+export function OwnerTag({ owner, className = "" }: { owner: Owner; className?: string }) {
+  return (
+    <span className={`inline-flex items-center rounded-full border border-line-2 px-2.5 py-1 text-[12px] font-medium text-muted ${className}`}>
+      {ownerText[owner]}
     </span>
   );
 }

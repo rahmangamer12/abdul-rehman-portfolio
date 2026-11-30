@@ -7,7 +7,7 @@ import { caseStudies } from "@/lib/data";
 import { Reveal } from "@/components/ui";
 import { Logo, brandColor } from "@/components/Logo";
 import { CtaBand } from "@/components/Sections";
-import { AiBadge } from "@/components/ai";
+import { AiBadge, OwnerTag } from "@/components/ai";
 
 const host = (u: string) => new URL(u).hostname.replace(/^www\./, "");
 
@@ -78,6 +78,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
             <p className="mt-4 text-lg font-medium text-accent">
               Case study {String(index + 1).padStart(2, "0")}: {c.kicker}
             </p>
+            <OwnerTag owner={c.owner} className="mt-4" />
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted sm:text-xl">{c.summary}</p>
             {c.ai && (
               <div className="mt-6 flex max-w-2xl flex-wrap items-center gap-3 rounded-2xl border border-line bg-card p-4">

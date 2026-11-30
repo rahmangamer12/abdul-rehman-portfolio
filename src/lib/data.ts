@@ -7,7 +7,8 @@ export const profile = {
     "I design, build and ship production web apps, AI agents and online stores, from the first idea to a live URL.",
   location: "Karachi, Pakistan",
   region: "Working with clients in Qatar & the Gulf",
-  email: "hello@velcarro.com",
+  whatsapp: "923174720280",
+  whatsappLabel: "+92 317 4720280",
   github: "https://github.com/rahmangamer12",
   linkedin: "https://www.linkedin.com/in/abdulrehman-undercraft/",
   undercraft: "https://undercraftstudio.com",
@@ -16,8 +17,11 @@ export const profile = {
 
 export type AiRole = { kind: "worker" | "agent"; job: string };
 
+export type Owner = "own" | "client" | "demo";
+
 export type CaseStudy = {
   ai?: AiRole;
+  owner: Owner;
   slug: string;
   name: string;
   kicker: string;
@@ -33,6 +37,7 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    owner: "client",
     slug: "autoreview",
     ai: { kind: "worker", job: "Every night it pulls new Google and Facebook reviews and drafts a reply for each one. Nothing is posted until a person approves it." },
     name: "AutoReview AI",
@@ -54,6 +59,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js 16", "TypeScript", "Clerk", "Prisma", "Neon Postgres", "Polar", "Claude / Gemini / Groq"],
   },
   {
+    owner: "own",
     slug: "velcarro",
     name: "Velcarro",
     kicker: "My own brand · E-commerce",
@@ -73,6 +79,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js 16", "React 19", "Tailwind CSS v4", "Clerk", "Supabase", "Vercel"],
   },
   {
+    owner: "client",
     slug: "jawab-desk",
     ai: { kind: "agent", job: "Drafts review replies in the customer's own language when staff ask, and a person approves every reply." },
     name: "Jawab Desk Pro",
@@ -93,6 +100,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js", "TypeScript", "Neon Postgres", "Better Auth", "Groq", "Vercel"],
   },
   {
+    owner: "own",
     slug: "rehman-mail",
     ai: { kind: "agent", job: "An AI copilot writes and plans campaigns when you ask. Sending and automations then run on their own schedule." },
     name: "Rehman Mail",
@@ -113,6 +121,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js 16", "TypeScript", "Neon Postgres", "Better Auth", "Vercel AI SDK", "pg_cron"],
   },
   {
+    owner: "own",
     slug: "siteproof",
     ai: { kind: "agent", job: "Turns a technician's voice note and photos into a signed English and Arabic report, each time one is recorded." },
     name: "SiteProof",
@@ -133,6 +142,7 @@ export const caseStudies: CaseStudy[] = [
     stack: ["Next.js", "TypeScript", "Groq Whisper", "Cerebras", "Gemini", "PWA"],
   },
   {
+    owner: "demo",
     slug: "dar-al-zahra",
     ai: { kind: "agent", job: "An AI style assistant answers shoppers when they ask." },
     name: "Dar Al Zahra",
