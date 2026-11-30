@@ -217,36 +217,168 @@ export const moreProjects: Project[] = [
   },
 ];
 
-export const services = [
+export type Service = {
+  title: string;
+  forWho: string;
+  body: string;
+  points: string[];
+  logos: string[];
+  gulfFrom: string;
+  worldFrom: string;
+};
+
+export const services: Service[] = [
   {
-    title: "AI workers for your business",
-    body: "An AI worker owns one job, like review replies, email campaigns or support, and does it every day on its own. It follows your rules, and a person approves anything risky before it goes out.",
-    points: ["Review replies, campaigns, support", "Runs daily on its own", "Human approves risky steps"],
-    logos: ["claude", "gemini", "groq", "mcp"],
+    title: "Business website",
+    forWho: "For shops, restaurants, clinics, salons and small companies.",
+    body: "A clean site that tells people who you are, shows your menu or services and sends them to WhatsApp, a call or a booking. Built on WordPress or Next.js, and you can edit the text and photos yourself.",
+    points: ["Up to 5 pages, mobile first", "English + Arabic or Urdu", "WhatsApp, map & contact form"],
+    logos: ["wordpress", "nextjs", "elementor", "cloudflare"],
+    gulfFrom: "QAR 600",
+    worldFrom: "$120",
   },
   {
-    title: "AI agents & automations",
-    body: "Assistants, copilots and workflows built with the OpenAI Agents SDK, Claude and MCP: tools that read your data, take actions and hand off to a human when they should.",
-    points: ["Custom AI agents & tools", "MCP servers & integrations", "Multi-model fallback"],
-    logos: ["claude", "mcp", "gemini", "python"],
-  },
-  {
-    title: "Next.js SaaS & web apps",
-    body: "Production apps with auth, billing, dashboards, admin panels and a real database, deployed on Vercel and built to keep running.",
-    points: ["Auth, billing & roles", "Postgres / Neon / Supabase", "Tested & monitored"],
-    logos: ["nextjs", "typescript", "neon", "vercel"],
-  },
-  {
-    title: "E-commerce stores",
-    body: "Fast, good-looking stores with checkout, admin, WhatsApp ordering, local payments and multi-language or Arabic RTL support.",
-    points: ["Catalogue, cart & checkout", "EN / AR / UR, full RTL", "Local payment methods"],
+    title: "Online store",
+    forWho: "For anyone selling products: clothes, perfume, gifts, printing.",
+    body: "A store with a product catalogue, cart, checkout or WhatsApp ordering, and an admin panel where you add products and see orders. Arabic right-to-left layout when you need it.",
+    points: ["Catalogue, cart & checkout", "Admin panel for orders", "Cash on delivery & local payments"],
     logos: ["react", "supabase", "clerk", "whatsapp"],
+    gulfFrom: "QAR 1,800",
+    worldFrom: "$300",
   },
   {
-    title: "WordPress websites",
-    body: "Business and restaurant sites on WordPress with Elementor or Divi, plus a custom child theme so the owner can edit everything.",
-    points: ["Elementor & Divi", "Custom child themes", "Owner-editable content"],
-    logos: ["wordpress", "elementor", "php", "cloudflare"],
+    title: "AI assistant or AI worker",
+    forWho: "For businesses that answer the same messages or do the same task every day.",
+    body: "An assistant that answers customers from your own information, or an AI worker that does one job every day, like review replies or email campaigns. A person approves anything risky before it goes out.",
+    points: ["Trained on your own info", "Website, WhatsApp or email", "Human approval on risky steps"],
+    logos: ["claude", "mcp", "gemini", "groq"],
+    gulfFrom: "QAR 1,500",
+    worldFrom: "$400",
+  },
+  {
+    title: "Web app or SaaS",
+    forWho: "For founders and teams who need a full product, not a brochure site.",
+    body: "Logins, roles, dashboards, billing and a real database, built with Next.js and deployed on Vercel. Planned in small milestones so you see progress every week.",
+    points: ["Auth, roles & billing", "Postgres / Neon / Supabase", "Tested before launch"],
+    logos: ["nextjs", "typescript", "neon", "vercel"],
+    gulfFrom: "QAR 3,500",
+    worldFrom: "$800",
+  },
+  {
+    title: "Fixes and monthly care",
+    forWho: "For a site you already have that is broken, slow or needs changes.",
+    body: "Bug fixes, speed fixes and small changes on WordPress or Next.js sites, or a monthly plan where I keep your site updated, backed up and online.",
+    points: ["Bug & speed fixes", "Updates & backups", "Small text and photo edits"],
+    logos: ["wordpress", "php", "vercel", "cloudflare"],
+    gulfFrom: "QAR 100",
+    worldFrom: "$15",
+  },
+];
+
+export type PriceItem = { name: string; price: string; unit: string; time: string; includes: string[]; featured?: boolean };
+
+export type PriceRegion = {
+  id: string;
+  title: string;
+  who: string;
+  currency: string;
+  items: PriceItem[];
+  care: { name: string; price: string; unit: string; includes: string };
+  terms: string[];
+};
+
+export const pricing: PriceRegion[] = [
+  {
+    id: "gulf",
+    title: "Qatar & the Gulf",
+    who: "For businesses in Qatar, UAE, Saudi Arabia, Oman, Bahrain and Kuwait. Prices in Qatari riyal, English and Arabic sites.",
+    currency: "QAR",
+    items: [
+      {
+        name: "Business website",
+        price: "QAR 600–900",
+        unit: "one time",
+        time: "7 to 10 days",
+        includes: ["Up to 5 pages", "English + Arabic (right-to-left)", "WhatsApp button, map, contact form", "Domain and hosting set up"],
+        featured: true,
+      },
+      {
+        name: "Online store",
+        price: "from QAR 1,800",
+        unit: "one time",
+        time: "2 to 3 weeks",
+        includes: ["Products, cart and checkout", "WhatsApp ordering or cash on delivery", "Admin panel for orders", "English + Arabic"],
+      },
+      {
+        name: "AI assistant",
+        price: "from QAR 1,500",
+        unit: "one time",
+        time: "1 to 2 weeks",
+        includes: ["Answers from your own information", "On your website or WhatsApp", "Hands over to a person when needed", "AI running cost billed at cost"],
+      },
+      {
+        name: "Web app or SaaS",
+        price: "from QAR 3,500",
+        unit: "per project",
+        time: "quoted per project",
+        includes: ["Logins, roles, dashboards", "Real database", "Weekly milestones", "Fixed quote before we start"],
+      },
+    ],
+    care: { name: "Monthly care", price: "QAR 100", unit: "per month", includes: "Updates, backups, uptime checks and small text or photo edits." },
+    terms: ["50% to start, 50% when the site goes live", "Payment by bank transfer", "Fixed price agreed before work starts"],
+  },
+  {
+    id: "worldwide",
+    title: "Worldwide",
+    who: "For clients in the US, UK, Europe, Pakistan and everywhere else. Prices in US dollars, direct or through Fiverr.",
+    currency: "USD",
+    items: [
+      {
+        name: "Landing page",
+        price: "$50",
+        unit: "one time",
+        time: "2 to 3 days",
+        includes: ["One page, mobile first", "Contact form or WhatsApp", "Basic SEO"],
+      },
+      {
+        name: "Business website",
+        price: "$120–250",
+        unit: "one time",
+        time: "5 to 10 days",
+        includes: ["Up to 5 to 8 pages", "WordPress or Next.js", "Animations and speed tuning", "You can edit it yourself"],
+        featured: true,
+      },
+      {
+        name: "Online store",
+        price: "from $300",
+        unit: "one time",
+        time: "2 to 3 weeks",
+        includes: ["Products, cart and checkout", "Admin panel for orders", "Payments set up", "Multi-language if needed"],
+      },
+      {
+        name: "AI assistant or worker",
+        price: "from $400",
+        unit: "one time",
+        time: "1 to 2 weeks",
+        includes: ["Custom agent with tools", "Uses your data and APIs", "Human approval on risky steps", "AI running cost billed at cost"],
+      },
+      {
+        name: "Web app or SaaS",
+        price: "from $800",
+        unit: "per project",
+        time: "quoted per project",
+        includes: ["Auth, roles and billing", "Postgres database", "Tested before launch", "Fixed quote before we start"],
+      },
+      {
+        name: "Fix or small change",
+        price: "$15–50",
+        unit: "per task",
+        time: "1 to 2 days",
+        includes: ["WordPress or Next.js bugs", "Speed and layout fixes", "Small feature changes"],
+      },
+    ],
+    care: { name: "Monthly care", price: "from $35", unit: "per month", includes: "Updates, backups, uptime checks and small edits." },
+    terms: ["50% to start, 50% on delivery", "Direct payment or through Fiverr", "Fixed price agreed before work starts"],
   },
 ];
 

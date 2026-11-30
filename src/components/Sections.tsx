@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
-import { caseStudies, highlights, moreProjects, profile, services, skillGroups } from "@/lib/data";
+import { caseStudies, highlights, moreProjects, pricing, profile, services, skillGroups } from "@/lib/data";
 import { Arrow, Reveal, SpotlightCard } from "./ui";
 import { Logo, brandColor } from "./Logo";
 import { ProcessTimeline, ProjectGrid } from "./interactive";
@@ -244,6 +244,7 @@ export function Services({ head = true }: { head?: boolean }) {
                   </div>
                 </div>
                 <h3 className="mt-8 text-2xl font-semibold tracking-tight sm:text-3xl">{s.title}</h3>
+                <p className="mt-2 text-[15px] font-medium text-accent">{s.forWho}</p>
                 <p className="mt-3 leading-relaxed text-muted">{s.body}</p>
                 <ul className="mt-6 grid gap-2 sm:grid-cols-3">
                   {s.points.map((p) => (
@@ -252,6 +253,17 @@ export function Services({ head = true }: { head?: boolean }) {
                     </li>
                   ))}
                 </ul>
+                <p className="mt-6 flex flex-wrap gap-x-6 gap-y-1 border-t border-line pt-5 text-sm text-muted">
+                  <span>
+                    Gulf from <span className="font-semibold text-ink">{s.gulfFrom}</span>
+                  </span>
+                  <span>
+                    Worldwide from <span className="font-semibold text-ink">{s.worldFrom}</span>
+                  </span>
+                  <Link href="/pricing" className="font-medium text-ink underline decoration-accent underline-offset-4">
+                    Full prices
+                  </Link>
+                </p>
               </SpotlightCard>
             </Reveal>
           ))}
@@ -404,7 +416,7 @@ export function CvBlock() {
               </div>
               <Link href="/cv" aria-label="Open the CV" className="group relative mx-auto block w-full max-w-[300px]">
                 <div className="absolute inset-0 translate-x-4 translate-y-4 rotate-3 rounded-2xl border border-line bg-card-2" aria-hidden />
-                <figure className="relative -rotate-2 overflow-hidden rounded-2xl border border-line bg-cv-paper shadow-[var(--shadow)] transition-transform duration-500 group-hover:rotate-0">
+                <figure className="relative -rotate-2 overflow-hidden rounded-2xl border border-line bg-cv-paper shadow-[var(--shadow)] transition-transform duration-500 group-hover:rotate-0 motion-reduce:transition-none">
                   <Image
                     src="/cv-page-1.jpg"
                     alt="First page of Abdul Rehman's CV"
@@ -506,10 +518,18 @@ export function ServicesPreview() {
     <section className="border-t border-line bg-bg-2/40 py-24 sm:py-32" aria-labelledby="sp-title">
       <div className="container-x">
         <div className="flex flex-wrap items-end justify-between gap-x-6">
-          <SectionHead id="sp-title" title="What I can build" accent="for you." />
-          <Reveal className="mb-12 sm:mb-16">
+          <SectionHead
+            id="sp-title"
+            title="Five things"
+            accent="I build for you."
+            sub="Pick the one that sounds like your business. Starting prices are shown for the Gulf and for everywhere else."
+          />
+          <Reveal className="mb-12 flex gap-3 sm:mb-16">
             <Link href="/services" className="btn btn-ghost">
-              All services
+              Services
+            </Link>
+            <Link href="/pricing" className="btn btn-primary">
+              See prices
             </Link>
           </Reveal>
         </div>
@@ -528,9 +548,134 @@ export function ServicesPreview() {
                   ))}
                 </div>
                 <h3 className="mt-6 text-xl font-semibold tracking-tight">{s.title}</h3>
-                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{s.body}</p>
-                <span className="mt-5 text-sm font-medium text-accent underline-offset-4 group-hover:underline">Learn more</span>
+                <p className="mt-2 flex-1 text-[15px] leading-relaxed text-muted">{s.forWho}</p>
+                <p className="mt-5 flex flex-wrap gap-x-4 gap-y-1 border-t border-line pt-4 text-sm text-muted">
+                  <span>
+                    Gulf <span className="font-semibold text-ink">{s.gulfFrom}</span>
+                  </span>
+                  <span>
+                    Worldwide <span className="font-semibold text-ink">{s.worldFrom}</span>
+                  </span>
+                </p>
               </Link>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export function Pricing() {
+  return (
+    <>
+      <section className="border-t border-line py-10" aria-label="Choose your region">
+        <div className="container-x flex flex-wrap items-center gap-3">
+          <span className="mr-2 text-muted">Where is your business?</span>
+          {pricing.map((r) => (
+            <a key={r.id} href={`#${r.id}`} className="btn btn-ghost">
+              {r.title}
+            </a>
+          ))}
+        </div>
+      </section>
+      {pricing.map((r, ri) => (
+        <section
+          key={r.id}
+          id={r.id}
+          className={`scroll-mt-24 border-t border-line py-20 sm:py-28 ${ri % 2 ? "bg-bg-2/40" : ""}`}
+          aria-labelledby={`${r.id}-title`}
+        >
+          <div className="container-x">
+            <Reveal className="max-w-3xl">
+              <h2 id={`${r.id}-title`} className="text-[clamp(2.2rem,5vw,3.8rem)] leading-[1] font-semibold tracking-[-0.04em]">
+                {r.title}
+              </h2>
+              <p className="mt-4 text-lg text-muted">{r.who}</p>
+            </Reveal>
+            <div className={`mt-12 grid gap-5 sm:grid-cols-2 ${r.items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+              {r.items.map((p, i) => (
+                <Reveal key={p.name} delay={i * 0.05} className="h-full">
+                  <div className={`card flex h-full flex-col p-6 ${p.featured ? "!border-accent" : ""}`}>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3 className="text-lg font-semibold tracking-tight">{p.name}</h3>
+                      {p.featured && <span className="chip shrink-0 text-accent">Most asked</span>}
+                    </div>
+                    <p className="mt-4 text-3xl font-semibold tracking-tight">{p.price}</p>
+                    <p className="mt-1 text-sm text-muted">
+                      {p.unit} · {p.time}
+                    </p>
+                    <ul className="mt-5 flex-1 space-y-2 border-t border-line pt-5 text-[15px] text-muted">
+                      {p.includes.map((x) => (
+                        <li key={x} className="flex gap-2">
+                          <span aria-hidden className="text-accent">✓</span>
+                          <span>{x}</span>
+                        </li>
+                      ))}
+                    </ul>
+                    <Link href="/contact" className="btn btn-ghost mt-6 justify-center">
+                      Ask for this
+                    </Link>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+            <Reveal className="mt-5">
+              <div className="card flex flex-wrap items-center justify-between gap-4 p-6">
+                <div>
+                  <h3 className="text-lg font-semibold tracking-tight">
+                    {r.care.name}: <span className="text-accent">{r.care.price}</span> {r.care.unit}
+                  </h3>
+                  <p className="mt-1 text-muted">{r.care.includes}</p>
+                </div>
+              </div>
+            </Reveal>
+            <ul className="mt-8 flex flex-wrap gap-x-8 gap-y-2 text-sm text-muted">
+              {r.terms.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      ))}
+      <section className="border-t border-line py-12">
+        <p className="container-x max-w-3xl text-muted">
+          Every price is a starting point. Tell me what you need and you get one fixed quote in writing before any work starts, with no
+          hidden extras. Domain and paid hosting, if you need them, are billed at cost.
+        </p>
+      </section>
+    </>
+  );
+}
+
+export function PricingPreview() {
+  return (
+    <section className="py-24 sm:py-32" aria-labelledby="pp-title">
+      <div className="container-x">
+        <SectionHead
+          id="pp-title"
+          title="Clear prices,"
+          accent="two regions."
+          sub="One price list for Qatar and the Gulf in riyal, one for clients everywhere else in dollars."
+        />
+        <div className="grid gap-5 md:grid-cols-2">
+          {pricing.map((r, i) => (
+            <Reveal key={r.id} delay={i * 0.08} className="h-full">
+              <div className="card flex h-full flex-col p-7">
+                <h3 className="text-2xl font-semibold tracking-tight">{r.title}</h3>
+                <p className="mt-2 text-muted">{r.who}</p>
+                <ul className="mt-6 flex-1 divide-y divide-line border-y border-line">
+                  {r.items.slice(0, 4).map((p) => (
+                    <li key={p.name} className="flex items-baseline justify-between gap-4 py-3">
+                      <span>{p.name}</span>
+                      <span className="font-semibold">{p.price}</span>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={`/pricing#${r.id}`} className="btn btn-primary mt-6 self-start">
+                  {r.id === "gulf" ? "Gulf prices" : "Worldwide prices"}
+                </Link>
+              </div>
             </Reveal>
           ))}
         </div>

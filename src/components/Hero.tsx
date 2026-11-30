@@ -175,9 +175,9 @@ export function Hero({ liveCount }: { liveCount: number }) {
                 </Link>
               </Magnetic>
               <Magnetic>
-                <a href="/Abdul-Rehman-CV.pdf" download className="btn btn-ghost">
-                  Download CV
-                </a>
+                <Link href="/pricing" className="btn btn-ghost">
+                  See prices
+                </Link>
               </Magnetic>
             </motion.div>
 

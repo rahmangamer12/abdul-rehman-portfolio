@@ -8,6 +8,7 @@ import { ThemeToggle } from "./ui";
 const links = [
   { href: "/work", label: "Work" },
   { href: "/services", label: "Services" },
+  { href: "/pricing", label: "Pricing" },
   { href: "/skills", label: "Skills" },
   { href: "/about", label: "About" },
   { href: "/cv", label: "CV" },
